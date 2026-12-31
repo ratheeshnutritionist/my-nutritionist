@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Nutritionist | Personalized nutrition guidance</title>
+  <meta name="description" content="Personalized nutrition guidance to help you achieve your health goals, build healthy habits, and enjoy a balanced lifestyle.">
+  <meta name="theme-color" content="#A9B998">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#top"><img src="images/favicon.svg" alt="" width="34" height="34">My Nutritionist</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#programs">Programs</a>
+        <a href="#approach">Approach</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+        <a class="button button-small" href="#booking">Book a Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <div class="wrap hero-row">
+        <div class="hero-text">
+          <h1>Eat Better. <br>Feel Better. <br>Live Healthier.</h1>
+          <p>Personalized nutrition guidance to help you achieve your health goals, build healthy habits, and enjoy a balanced lifestyle.</p>
+          <div class="button-row">
+            <a class="button" href="#booking">Book a Consultation</a>
+            <a class="button button-outline" href="#services">Explore My Services</a>
+          </div>
+          <div class="hero-controls" role="group" aria-label="Banner images">
+            <!-- One button per slide is added here by js/script.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Swap these for your own square photos (1000 x 1000 or larger). Add or remove as many as you like. -->
+      <div class="hero-plate">
+        <img class="is-active" src="images/hero-1.svg" alt="Grain bowl with greens, cucumber, carrot, chickpeas, egg and avocado" width="1000" height="1000">
+        <img src="images/hero-2.svg" alt="Porridge topped with banana, strawberries, blueberries and almonds" width="1000" height="1000">
+        <img src="images/hero-3.svg" alt="Thali with dal, palak paneer, chickpea curry, raita, roti and rice" width="1000" height="1000">
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+      <div class="wrap about-row">
+        <img class="about-photo" src="images/profile.svg" alt="[Nutritionist Name]" width="800" height="1000" loading="lazy">
+        <div class="about-text">
+          <h2>Meet Your Nutritionist</h2>
+          <p class="lead">Hi, I'm [Nutritionist Name], a passionate nutritionist dedicated to helping people make healthier food choices and transform their lifestyles.</p>
+          <p>I believe that healthy eating should be simple, enjoyable, and sustainable. My approach focuses on understanding your individual needs and creating personalized nutrition plans that fit your lifestyle.</p>
+          <p>My goal is to empower you with the knowledge and confidence to make better food choices every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="services" id="services">
+      <div class="wrap services-row">
+        <div class="services-intro">
+          <h2>My Services</h2>
+          <p class="lead">Nutrition Solutions for Every Lifestyle</p>
+        </div>
+        <ul class="service-list">
+          <li>
+            <h3>Weight Management</h3>
+            <p>Personalized nutrition plans to support healthy weight loss and weight management.</p>
+            <a href="#booking" data-service="Weight Management">Book<span class="visually-hidden"> Weight Management</span></a>
+          </li>
+          <li>
+            <h3>Personalized Diet Plans</h3>
+            <p>Customized meal plans based on your goals, preferences, and daily routine.</p>
+            <a href="#booking" data-service="Personalized Diet Plans">Book<span class="visually-hidden"> Personalized Diet Plans</span></a>
+          </li>
+          <li>
+            <h3>Pregnancy &amp; Women's Nutrition</h3>
+            <p>Nutrition guidance to support women's health through different life stages.</p>
+            <a href="#booking" data-service="Pregnancy &amp; Women's Nutrition">Book<span class="visually-hidden"> Pregnancy &amp; Women's Nutrition</span></a>
+          </li>
+          <li>
+            <h3>Lifestyle &amp; Fitness Nutrition</h3>
+            <p>Improve your everyday eating habits and support your fitness goals.</p>
+            <a href="#booking" data-service="Lifestyle &amp; Fitness Nutrition">Book<span class="visually-hidden"> Lifestyle &amp; Fitness Nutrition</span></a>
+          </li>
+          <li>
+            <h3>Therapeutic Nutrition</h3>
+            <p>Food and nutrition guidance to complement the management of specific health conditions.</p>
+            <a href="#booking" data-service="Therapeutic Nutrition">Book<span class="visually-hidden"> Therapeutic Nutrition</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Online services ===== -->
+    <section class="online" id="online">
+      <div class="wrap">
+        <h2>Online Nutrition Care</h2>
+        <p class="lead">Everything you need from your nutritionist, wherever you are.</p>
+        <ul class="online-list">
+          <li>
+            <h3>1-on-1 Tele-Consultations</h3>
+            <p>Video, audio, or chat sessions that review your medical history, lifestyle habits, and lab reports such as lipid profile, HbA1c, and thyroid panel.</p>
+          </li>
+          <li>
+            <h3>Personalized Meal &amp; Macro Planning</h3>
+            <p>Diet charts that suit your food culture, with portion guidance, grocery lists, and recipe swaps.</p>
+          </li>
+          <li>
+            <h3>Diagnostic &amp; Biomarker Tracking</h3>
+            <p>Regular review of your blood tests, body measurements (BMI, body fat %), and symptom journal, so your plan changes as you do.</p>
+          </li>
+          <li>
+            <h3>Behavioral &amp; Lifestyle Coaching</h3>
+            <p>Habit-building support for sleep, stress, hydration, and meal timing, including time-restricted eating.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Conditions by body system: delete any <details> block for an area you don't offer ===== -->
+    <section class="conditions" id="conditions">
+      <div class="wrap">
+        <div class="conditions-head">
+          <div>
+            <h2>Nutrition Support for Your Condition</h2>
+            <p class="lead">Find your health concern to see how nutrition can support it.</p>
+          </div>
+          <div class="field condition-search" hidden>
+            <label for="condition-search">Search conditions</label>
+            <input id="condition-search" type="search" placeholder="PCOS, thyroid, acidity" autocomplete="off">
+          </div>
+        </div>
+        <div class="condition-list">
+          <details data-keywords="BP cardiac">
+            <summary>
+              <span class="condition-name">Heart &amp; Circulation<small>Cardiovascular system</small></span>
+              <span class="condition-summary">High blood pressure (hypertension), high cholesterol (dyslipidemia), coronary artery disease, stroke prevention</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>DASH and Mediterranean diet plans</li>
+                <li>Sodium reduction</li>
+                <li>Balancing healthy fats: omega-3s and saturated fats</li>
+                <li>Fiber coaching to help lower cholesterol</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Heart &amp; Circulation">Book<span class="visually-hidden"> Heart &amp; Circulation</span></a>
+            </div>
+          </details>
+          <details data-keywords="sugar thyroid endocrine">
+            <summary>
+              <span class="condition-name">Hormones &amp; Metabolism<small>Endocrine system</small></span>
+              <span class="condition-summary">Type 1 and type 2 diabetes, prediabetes, hypothyroidism and hyperthyroidism, PCOS/PCOD</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Glycemic-index and carb-counting plans</li>
+                <li>Meal sequencing guided by your HbA1c</li>
+                <li>Thyroid-supportive micronutrients, including iodine and selenium</li>
+                <li>Nutrition plans that support hormonal health</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Hormones &amp; Metabolism">Book<span class="visually-hidden"> Hormones &amp; Metabolism</span></a>
+            </div>
+          </details>
+          <details data-keywords="stomach gastric acid reflux gas">
+            <summary>
+              <span class="condition-name">Digestion &amp; Gut<small>Digestive system</small></span>
+              <span class="condition-summary">IBS, GERD and acidity, fatty liver (MASLD), celiac disease, Crohn's disease and ulcerative colitis, bloating, constipation</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Low-FODMAP elimination and reintroduction</li>
+                <li>Gut microbiome and probiotic planning</li>
+                <li>Anti-inflammatory eating for IBD</li>
+                <li>Sugar reduction and liver-friendly meal plans</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Digestion &amp; Gut">Book<span class="visually-hidden"> Digestion &amp; Gut</span></a>
+            </div>
+          </details>
+          <details data-keywords="bladder urine">
+            <summary>
+              <span class="condition-name">Kidneys &amp; Urinary Health<small>Renal and urinary system</small></span>
+              <span class="condition-summary">Chronic kidney disease (CKD), kidney stones, recurring UTIs, fluid retention</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Renal diets that manage protein, potassium, phosphorus, and sodium</li>
+                <li>Hydration scheduling</li>
+                <li>Oxalate and purine reduction to help prevent stones</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Kidneys &amp; Urinary Health">Book<span class="visually-hidden"> Kidneys &amp; Urinary Health</span></a>
+            </div>
+          </details>
+          <details data-keywords="headache memory nerve">
+            <summary>
+              <span class="condition-name">Brain, Mood &amp; Sleep<small>Nervous system</small></span>
+              <span class="condition-summary">Migraines, anxiety and stress, insomnia, cognitive decline, neuropathy, neurodegenerative conditions</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Gut-brain axis nutrition</li>
+                <li>Anti-inflammatory and MIND diets</li>
+                <li>Migraine trigger journals</li>
+                <li>Magnesium and B-vitamin intake</li>
+                <li>Evening routines that support sleep</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Brain, Mood &amp; Sleep">Book<span class="visually-hidden"> Brain, Mood &amp; Sleep</span></a>
+            </div>
+          </details>
+          <details data-keywords="RA oncology chemotherapy chemo">
+            <summary>
+              <span class="condition-name">Immunity &amp; Recovery<small>Immune and lymphatic system</small></span>
+              <span class="condition-summary">Autoimmune conditions such as lupus and rheumatoid arthritis, food allergies and intolerances, chronic inflammation, frequent infections, cancer recovery support</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Anti-inflammatory elimination diets</li>
+                <li>Allergy-safe meal substitutions</li>
+                <li>High-calorie, high-protein nutrition during cancer treatment</li>
+                <li>Micronutrient plans that support immunity</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Immunity &amp; Recovery">Book<span class="visually-hidden"> Immunity &amp; Recovery</span></a>
+            </div>
+          </details>
+          <details data-keywords="gym fitness hypertrophy">
+            <summary>
+              <span class="condition-name">Muscles &amp; Performance<small>Muscular system</small></span>
+              <span class="condition-summary">Muscle loss (sarcopenia), athletic performance, injury recovery, weight management, fibromyalgia</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Sports nutrition</li>
+                <li>Protein timing and macro plans for muscle growth and recovery</li>
+                <li>Pre- and post-workout fueling</li>
+                <li>Safe calorie-deficit plans that preserve lean muscle</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Muscles &amp; Performance">Book<span class="visually-hidden"> Muscles &amp; Performance</span></a>
+            </div>
+          </details>
+          <details data-keywords="arthritis uric acid">
+            <summary>
+              <span class="condition-name">Bones &amp; Joints<small>Skeletal system</small></span>
+              <span class="condition-summary">Osteoporosis and osteopenia, osteoarthritis, joint pain, fracture recovery, gout</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Calcium, vitamin D, and vitamin K2 intake</li>
+                <li>Low-purine diets for gout</li>
+                <li>Anti-inflammatory eating for joint health</li>
+                <li>Meal planning for bone density</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Bones &amp; Joints">Book<span class="visually-hidden"> Bones &amp; Joints</span></a>
+            </div>
+          </details>
+          <details data-keywords="covid snoring">
+            <summary>
+              <span class="condition-name">Lungs &amp; Breathing<small>Respiratory system</small></span>
+              <span class="condition-summary">Asthma, COPD, weight-related sleep apnea, recovery after viral lung infections</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Anti-inflammatory eating for airway health</li>
+                <li>Meal plans for COPD with the right balance of carbs and healthy fats</li>
+                <li>Weight management for sleep apnea</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Lungs &amp; Breathing">Book<span class="visually-hidden"> Lungs &amp; Breathing</span></a>
+            </div>
+          </details>
+          <details data-keywords="prenatal lactation">
+            <summary>
+              <span class="condition-name">Fertility, Pregnancy &amp; Menopause<small>Reproductive system</small></span>
+              <span class="condition-summary">Male and female fertility, pregnancy, gestational diabetes, postpartum and breastfeeding, menopause</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Meal plans for each trimester</li>
+                <li>Blood-sugar control for gestational diabetes</li>
+                <li>Postpartum recovery and diets that support milk supply</li>
+                <li>Phytoestrogen-rich plans for menopause</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Fertility, Pregnancy &amp; Menopause">Book<span class="visually-hidden"> Fertility, Pregnancy &amp; Menopause</span></a>
+            </div>
+          </details>
+          <details data-keywords="hair loss pimples">
+            <summary>
+              <span class="condition-name">Skin, Hair &amp; Nails<small>Integumentary system</small></span>
+              <span class="condition-summary">Acne, eczema, psoriasis, hair fall and alopecia, premature aging, wound healing</span>
+            </summary>
+            <div class="condition-body">
+              <h3>How I can help</h3>
+              <ul>
+                <li>Low-glycemic and dairy-free trials for acne</li>
+                <li>Omega-3 and antioxidant-rich plans for the skin barrier</li>
+                <li>Correcting iron, biotin, and zinc deficiencies for hair health</li>
+                <li>Nutrition that supports collagen</li>
+              </ul>
+              <a class="button button-small" href="#booking" data-service="Skin, Hair &amp; Nails">Book<span class="visually-hidden"> Skin, Hair &amp; Nails</span></a>
+            </div>
+          </details>
+        </div>
+        <p class="condition-status" role="status"></p>
+        <p class="care-note">Nutrition guidance works alongside your medical care. It does not replace your doctor's advice, and you should not stop or change any medicine without asking them.</p>
+      </div>
+    </section>
+
+    <!-- ===== Goal-based programs ===== -->
+    <section class="programs" id="programs">
+      <div class="wrap">
+        <h2>Programs for Every Stage of Life</h2>
+        <p class="lead">Prefer to start with a goal? Choose the program that fits you.</p>
+        <ul class="program-list">
+          <li>
+            <img src="images/program-1.svg" alt="Plate with greens, egg, carrot and tomato" width="1000" height="800" loading="lazy">
+            <h3>Sustainable Weight Management</h3>
+            <p>Fat loss, healthy weight gain, and metabolic health programs.</p>
+            <a href="#booking" data-service="Sustainable Weight Management">Book this program<span class="visually-hidden">: Sustainable Weight Management</span></a>
+          </li>
+          <li>
+            <img src="images/program-2.svg" alt="Packed lunchbox beside a cup of coffee" width="1000" height="800" loading="lazy">
+            <h3>Corporate &amp; Busy-Professional Wellness</h3>
+            <p>Quick-prep meal ideas, caffeine and energy optimization, and travel-friendly eating strategies.</p>
+            <a href="#booking" data-service="Corporate &amp; Busy-Professional Wellness">Book this program<span class="visually-hidden">: Corporate &amp; Busy-Professional Wellness</span></a>
+          </li>
+          <li>
+            <img src="images/program-3.svg" alt="Plate of fruit and vegetables arranged as a smiling face" width="1000" height="800" loading="lazy">
+            <h3>Pediatric &amp; Adolescent Nutrition</h3>
+            <p>Growth tracking, picky-eater strategies, and immunity support.</p>
+            <a href="#booking" data-service="Pediatric &amp; Adolescent Nutrition">Book this program<span class="visually-hidden">: Pediatric &amp; Adolescent Nutrition</span></a>
+          </li>
+          <li>
+            <img src="images/program-4.svg" alt="Bowl of soft soup with a glass of water" width="1000" height="800" loading="lazy">
+            <h3>Healthy Aging</h3>
+            <p>Nutrient-dense soft meals, hydration reminders, and muscle-preservation diets for older adults.</p>
+            <a href="#booking" data-service="Healthy Aging">Book this program<span class="visually-hidden">: Healthy Aging</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Why choose me ===== -->
+    <section class="why" id="why">
+      <div class="wrap">
+        <h2>Why Choose Me</h2>
+        <p class="lead">Your Health, My Priority</p>
+        <ul class="why-list">
+          <li>Personalized nutrition plans.</li>
+          <li>Practical and easy-to-follow meal guidance.</li>
+          <li>Sustainable healthy eating habits.</li>
+          <li>Regular progress monitoring.</li>
+          <li>Support and motivation throughout your journey.</li>
+          <li>A balanced approach without extreme dieting.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Approach: the plate fills by a quarter at each step ===== -->
+    <section class="approach" id="approach">
+      <div class="wrap">
+        <h2>My Approach</h2>
+        <p class="lead">A Simple Journey Towards Better Health</p>
+        <ol class="steps">
+          <li>
+            <span class="step-plate" style="--filled: 25%" aria-hidden="true"></span>
+            <h3>1. Initial Consultation</h3>
+            <p>Understand your health history, lifestyle, food preferences, and goals.</p>
+          </li>
+          <li>
+            <span class="step-plate" style="--filled: 50%" aria-hidden="true"></span>
+            <h3>2. Personalized Nutrition Plan</h3>
+            <p>Receive a customized nutrition plan designed around your needs.</p>
+          </li>
+          <li>
+            <span class="step-plate" style="--filled: 75%" aria-hidden="true"></span>
+            <h3>3. Regular Follow-ups</h3>
+            <p>Track your progress and make adjustments when needed.</p>
+          </li>
+          <li>
+            <span class="step-plate" style="--filled: 100%" aria-hidden="true"></span>
+            <h3>4. Healthy Lifestyle</h3>
+            <p>Build sustainable eating habits for long-term wellbeing.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Gallery ===== -->
+    <section class="gallery" id="gallery" data-slider>
+      <div class="wrap slider-head">
+        <h2>Healthy Lifestyle Gallery</h2>
+        <div class="slider-buttons">
+          <button type="button" data-prev aria-label="Previous images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-next aria-label="Next images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <!-- Swap for your own photos. Any width works: every image is shown at the same height. -->
+      <div class="slider-track gallery-track" data-track tabindex="0" role="group" aria-label="Gallery images">
+        <img src="images/gallery-1.jpg" alt="Chopping board with sliced cucumber, carrot, broccoli and tomato" width="1000" height="800" loading="lazy">
+        <img src="images/gallery-1.jpg" alt="Green smoothie with mint and lime" width="800" height="1000" loading="lazy">
+        <img src="images/gallery-1.jpg" alt="Bowl of strawberries and blueberries" width="800" height="1000" loading="lazy">
+        <img src="images/gallery-1.jpg" alt="Yoga mat, water bottle, towel and apple" width="1000" height="800" loading="lazy">
+        <img src="images/gallery-1.jpg" alt="Avocado toast with egg and tomato" width="800" height="1000" loading="lazy">
+        <img src="images/gallery-1.jpg" alt="Rows of sliced oranges and limes" width="800" height="1000" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ===== Testimonials: replace the text in [brackets] with real client reviews ===== -->
+    <section class="testimonials" id="testimonials" data-slider>
+      <div class="wrap">
+        <div class="slider-head">
+          <div>
+            <h2>Testimonials</h2>
+            <p class="lead">What My Clients Say</p>
+          </div>
+          <div class="slider-buttons">
+            <button type="button" data-prev aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" data-next aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="slider-track review-track" data-track tabindex="0" role="group" aria-label="Client reviews">
+          <figure>
+            <blockquote>[First client review. Two or three sentences in the client's own words read best here.]</blockquote>
+            <figcaption>[Client Name]</figcaption>
+          </figure>
+          <figure>
+            <blockquote>[Second client review. Ask the client's permission before you publish it.]</blockquote>
+            <figcaption>[Client Name]</figcaption>
+          </figure>
+          <figure>
+            <blockquote>[Third client review. Copy this block to add more.]</blockquote>
+            <figcaption>[Client Name]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq" id="faq">
+      <div class="wrap faq-row">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Do you provide personalized diet plans?</summary>
+            <p>Yes! Every nutrition plan is designed according to individual health goals, lifestyle, and food preferences.</p>
+          </details>
+          <details>
+            <summary>Do you offer online consultations?</summary>
+            <p>Yes, online consultations can help you receive nutrition guidance from the comfort of your home.</p>
+          </details>
+          <details>
+            <summary>How often should I have follow-up sessions?</summary>
+            <p>Follow-up frequency depends on your individual goals and nutritional needs.</p>
+          </details>
+          <details>
+            <summary>Do I need to stop eating my favourite foods?</summary>
+            <p>No. Healthy eating is about balance, portion awareness, and building sustainable habits.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact & booking ===== -->
+    <section class="contact" id="contact">
+      <div class="wrap contact-row">
+        <div>
+          <h2>Let's Start Your Health Journey!</h2>
+          <p class="lead">Ready to take the first step towards a healthier you? Book your consultation today and let's create a nutrition plan that works for your lifestyle.</p>
+          <h3>Get in Touch</h3>
+          <dl class="contact-list">
+            <div><dt>Phone</dt><dd><a href="tel:[Phone Number]">[Phone Number]</a></dd></div>
+            <!-- The booking form sends to this email address -->
+            <div><dt>Email</dt><dd><a id="contact-email" href="mailto:[Email Address]">[Email Address]</a></dd></div>
+            <div><dt>Location</dt><dd>[Clinic Address]</dd></div>
+            <div><dt>Instagram</dt><dd><a href="[Instagram Link]">[Instagram Link]</a></dd></div>
+          </dl>
+        </div>
+
+        <form class="booking" id="booking" novalidate>
+          <h3>Book Your Consultation</h3>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required aria-describedby="name-error" data-error="Enter your name.">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+\(\) \-]{7,20}" aria-describedby="phone-error" data-error="Enter a phone number, digits only or with a country code.">
+            <p class="error" id="phone-error"></p>
+          </div>
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option>Not sure yet</option>
+              <optgroup label="Services">
+                <option>Weight Management</option>
+                <option>Personalized Diet Plans</option>
+                <option>Pregnancy &amp; Women's Nutrition</option>
+                <option>Lifestyle &amp; Fitness Nutrition</option>
+                <option>Therapeutic Nutrition</option>
+              </optgroup>
+              <optgroup label="Programs">
+                <option>Sustainable Weight Management</option>
+                <option>Corporate &amp; Busy-Professional Wellness</option>
+                <option>Pediatric &amp; Adolescent Nutrition</option>
+                <option>Healthy Aging</option>
+              </optgroup>
+              <optgroup label="Health conditions">
+                <option>Heart &amp; Circulation</option>
+                <option>Hormones &amp; Metabolism</option>
+                <option>Digestion &amp; Gut</option>
+                <option>Kidneys &amp; Urinary Health</option>
+                <option>Brain, Mood &amp; Sleep</option>
+                <option>Immunity &amp; Recovery</option>
+                <option>Muscles &amp; Performance</option>
+                <option>Bones &amp; Joints</option>
+                <option>Lungs &amp; Breathing</option>
+                <option>Fertility, Pregnancy &amp; Menopause</option>
+                <option>Skin, Hair &amp; Nails</option>
+              </optgroup>
+`            </select>
+          </div>
+          <div class="field">
+            <label for="date">Preferred date (optional)</label>
+            <input id="date" name="date" type="date" aria-describedby="date-error" data-error="Choose today or a later date.">
+            <p class="error" id="date-error"></p>
+          </div>
+          <div class="field field-wide">
+            <label for="message">Anything I should know? (optional)</label>
+            <textarea id="message" name="message" rows="3"></textarea>
+          </div>
+          <div class="field-wide">
+            <button class="button" type="submit">Book a Consultation</button>
+            <p class="form-note" id="form-note" role="status">This opens your email app with the details filled in, ready to send.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <a class="logo" href="#top"><img src="images/favicon.svg" alt="" width="34" height="34">My Nutritionist</a>
+        <p>[Nutritionist Name]</p>
+      </div>
+      <p class="footer-line">Eat Healthy. Stay Happy. Live Well.</p>
+      <p>&copy; <span id="year">2026</span> My Nutritionist. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
