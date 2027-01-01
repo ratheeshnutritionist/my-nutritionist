@@ -38,7 +38,7 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="logo" href="#top"><img src="images/favicon.svg" alt="" width="34" height="34"><span>My Nutritionist<small>Eat Healthy. Live Well.</small></span></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span class="burger"></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#about">About</a>
@@ -80,8 +80,8 @@
         <img class="hero-leaves" src="images/leaves.svg" alt="" width="1000" height="1000">
         <div class="hero-plate">
           <img class="cutout is-active" src="images/hero-bowl.webp" alt="Bowl of quinoa, spinach, tomatoes, carrot, mushrooms, hummus and red cabbage" width="902" height="902">
-          <img src="images/hero-2.svg" alt="Porridge topped with banana, strawberries, blueberries and almonds" width="1000" height="1000">
-          <img src="images/hero-3.svg" alt="Thali with dal, palak paneer, chickpea curry, raita, roti and rice" width="1000" height="1000">
+          <img src="images/hero-bowl.webp" alt="Porridge topped with banana, strawberries, blueberries and almonds" width="1000" height="1000">
+          <img src="images/hero-bowl.webp" alt="Thali with dal, palak paneer, chickpea curry, raita, roti and rice" width="1000" height="1000">
         </div>
         <p class="hero-badge"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span>Balanced eating, <br>no extreme dieting</span></p>
       </div>
@@ -487,12 +487,12 @@
       </div>
       <!-- Swap for your own photos. Any width works: every image is shown at the same height. -->
       <div class="slider-track gallery-track" data-track tabindex="0" role="group" aria-label="Gallery images">
-        <img src="images/gallery-1.jpg" alt="Chopping board with sliced cucumber, carrot, broccoli and tomato" width="1000" height="800" loading="lazy">
-        <img src="images/gallery-2.jpg" alt="Green smoothie with mint and lime" width="800" height="1000" loading="lazy">
-        <img src="images/gallery-3.jpg" alt="Bowl of strawberries and blueberries" width="800" height="1000" loading="lazy">
-        <img src="images/gallery-4.jpg" alt="Yoga mat, water bottle, towel and apple" width="1000" height="800" loading="lazy">
-        <img src="images/gallery-5.jpg" alt="Avocado toast with egg and tomato" width="800" height="1000" loading="lazy">
-        <img src="images/gallery-6.jpg" alt="Rows of sliced oranges and limes" width="800" height="1000" loading="lazy">
+        <img src="images/gallery-1.jpg" alt="Quinoa bowl with meatballs, hummus, mushrooms, tomatoes, carrot and greens" width="1000" height="1000" loading="lazy">
+        <img src="images/gallery-2.jpg" alt="Brown rice with tomatoes, cucumber, peppers and fresh herbs" width="1000" height="706" loading="lazy">
+        <img src="images/gallery-3.jpg" alt="Platter of fresh vegetables and avocado, with nuts and seeds" width="1000" height="1000" loading="lazy">
+        <img src="images/gallery-4.jpg" alt="Boiled eggs with chickpeas, leafy greens and sliced cucumber" width="1000" height="1000" loading="lazy">
+        <img src="images/gallery-5.jpg" alt="Bowl of potatoes, broccoli, tomatoes and a soft egg" width="1000" height="1000" loading="lazy">
+        <img src="images/gallery-6.jpg" alt="Hands holding a bowl of yogurt, roasted tomatoes, chickpeas and spinach" width="1000" height="1000" loading="lazy">
       </div>
     </section>
 
@@ -586,8 +586,8 @@
           </div>
           <div class="field">
             <label for="service">Service</label>
-            <select id="service" name="service">
-              <option>Not sure yet</option>
+            <select id="service" name="service" required aria-describedby="service-error">
+              <option value="" selected disabled hidden>Select a service</option>
               <optgroup label="Services">
                 <option>Weight Management</option>
                 <option>Personalized Diet Plans</option>
@@ -615,6 +615,7 @@
                 <option>Skin, Hair &amp; Nails</option>
               </optgroup>
             </select>
+            <p class="error" id="service-error"></p>
           </div>
           <div class="field">
             <label for="date">Preferred date (optional)</label>
