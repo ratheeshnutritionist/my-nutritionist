@@ -20,6 +20,26 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+/* ===== Underline the menu link for the section on screen ===== */
+const navLinks = [...nav.querySelectorAll('a:not(.button)')];
+const navTargets = navLinks.map((link) => document.querySelector(link.getAttribute('href')));
+
+function markCurrentLink() {
+  const line = window.innerHeight * 0.35;
+  let current = -1;
+  navTargets.forEach((target, i) => {
+    const box = target.getBoundingClientRect();
+    if (box.top <= line && box.bottom > line) current = i;
+  });
+  navLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', markCurrentLink, { passive: true });
+window.addEventListener('resize', markCurrentLink);
+markCurrentLink();
+
 /* ===== Hero slider ===== */
 const HERO_SECONDS = 6;
 const heroSlides = [...document.querySelectorAll('.hero-plate img')];
@@ -87,6 +107,7 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
   const update = () => {
     prev.disabled = track.scrollLeft < 5;
     next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 5;
+    slider.classList.toggle('no-scroll', track.scrollWidth <= track.clientWidth + 5);
   };
 
   prev.addEventListener('click', () => go(-1));
@@ -126,28 +147,106 @@ document.querySelectorAll('[data-service]').forEach((link) => {
   link.addEventListener('click', () => { form.elements.service.value = link.dataset.service; });
 });
 
-/* ===== Booking form: opens an email with the details filled in ===== */
+/* ===== Booking form: checks ===== */
+const BOOKING_MONTHS_AHEAD = 3;
 const formNote = document.querySelector('#form-note');
-const today = new Date();
-form.elements.date.min = [
-  today.getFullYear(),
-  String(today.getMonth() + 1).padStart(2, '0'),
-  String(today.getDate()).padStart(2, '0'),
+const submitButton = form.querySelector('[type="submit"]');
+
+const toDateValue = (date) => [
+  date.getFullYear(),
+  String(date.getMonth() + 1).padStart(2, '0'),
+  String(date.getDate()).padStart(2, '0'),
 ].join('-');
 
-function checkField(input) {
-  const valid = input.checkValidity() && !(input.required && !input.value.trim());
-  input.setAttribute('aria-invalid', String(!valid));
-  document.getElementById(`${input.id}-error`).textContent = valid ? '' : input.dataset.error;
-  return valid;
-}
-const checkedFields = [...form.querySelectorAll('[data-error]')];
-checkedFields.forEach((input) => input.addEventListener('input', () => {
-  if (input.getAttribute('aria-invalid') === 'true') checkField(input);
-}));
+const firstDate = new Date();
+const lastDate = new Date(firstDate.getFullYear(), firstDate.getMonth() + BOOKING_MONTHS_AHEAD, firstDate.getDate());
+form.elements.date.min = toDateValue(firstDate);
+form.elements.date.max = toDateValue(lastDate);
 
-form.addEventListener('submit', (event) => {
+// Indian mobile: 10 digits starting 6 to 9, with or without 0, 91 or +91.
+// Other countries: + and the country code, 8 to 15 digits in all.
+function isPhoneNumber(value) {
+  if (!/^[\d+\s().-]+$/.test(value)) return false;
+  const number = value.replace(/[\s().-]/g, '');
+  const indian = number.match(/^(?:\+91|91|0)?([6-9]\d{9})$/);
+  if (indian) return !/^(\d)\1{9}$/.test(indian[1]);
+  return !number.startsWith('+91') && /^\+[1-9]\d{7,14}$/.test(number) && !/^\+(\d)\1+$/.test(number);
+}
+
+// Each check returns the message to show, or an empty string when the field is fine
+const checks = {
+  name(input) {
+    const value = input.value.trim();
+    if (!value) return 'Enter your name.';
+    return /\p{L}/u.test(value) && !/\d/.test(value) ? '' : 'Enter your name using letters only.';
+  },
+  phone(input) {
+    const value = input.value.trim();
+    if (!value) return 'Enter your phone number.';
+    return isPhoneNumber(value) ? '' : 'Enter a 10-digit mobile number. Outside India, start with + and your country code.';
+  },
+  date(input) {
+    if (input.validity.badInput) return 'Enter a complete date.';
+    if (input.validity.rangeUnderflow) return 'Choose today or a later date.';
+    if (input.validity.rangeOverflow) return `Choose a date within the next ${BOOKING_MONTHS_AHEAD} months.`;
+    return '';
+  },
+  consent: (input) => (input.checked ? '' : 'Tick the box to agree before you book.'),
+};
+const checkedFields = Object.keys(checks).map((id) => form.elements[id]);
+
+function checkField(input) {
+  const error = checks[input.id](input);
+  input.setAttribute('aria-invalid', String(Boolean(error)));
+  document.getElementById(`${input.id}-error`).textContent = error;
+  return !error;
+}
+
+// Showing an error moves the form down. Wait until a click has finished, so it still lands where it was aimed.
+let pointerIsDown = false;
+document.addEventListener('pointerdown', () => { pointerIsDown = true; }, true);
+['pointerup', 'pointercancel'].forEach((type) => {
+  document.addEventListener(type, () => { pointerIsDown = false; }, true);
+});
+function afterClick(action) {
+  if (pointerIsDown) document.addEventListener('pointerup', () => setTimeout(action), { once: true });
+  else setTimeout(action);
+}
+
+checkedFields.forEach((input) => {
+  input.addEventListener('blur', () => {
+    if (input.type !== 'checkbox' && input.value) afterClick(() => { if (input.value) checkField(input); });
+  });
+  input.addEventListener('input', () => {
+    if (input.getAttribute('aria-invalid') === 'true') checkField(input);
+  });
+});
+
+/* ===== Booking form: sending =====
+   Bookings go to the email address shown in the contact section, through formsubmit.co.
+   The first booking sends a confirmation email to that address. Open it and confirm once. */
+function showNote(text, type) {
+  formNote.textContent = text;
+  formNote.className = `form-note ${type}`.trim();
+}
+
+async function sendBooking(email, details) {
+  const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(details),
+    signal: AbortSignal.timeout(20000),
+  });
+  const result = await response.json();
+  if (!response.ok || String(result.success) !== 'true') {
+    throw new Error(result.message || `Status ${response.status}`);
+  }
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (submitButton.disabled) return;
+
   const invalid = checkedFields.filter((input) => !checkField(input));
   if (invalid.length) {
     invalid[0].focus();
@@ -155,22 +254,40 @@ form.addEventListener('submit', (event) => {
   }
 
   const email = document.querySelector('#contact-email').textContent.trim();
-  if (!email.includes('@')) {
-    formNote.textContent = 'Booking is not set up yet. Add your email address in index.html to turn it on.';
-    return;
-  }
+  const { name, phone, service, date, message, _honey: trap } = form.elements;
+  const booking = {
+    Name: name.value.trim(),
+    Phone: phone.value.trim(),
+    Service: service.value,
+    'Preferred date': date.value || 'Flexible',
+    Message: message.value.trim() || 'None',
+    Consent: 'Agreed to the privacy policy',
+  };
 
-  const { name, phone, service, date, message } = form.elements;
-  const body = [
-    `Name: ${name.value.trim()}`,
-    `Phone: ${phone.value.trim()}`,
-    `Service: ${service.value}`,
-    `Preferred date: ${date.value || 'Flexible'}`,
-    '',
-    message.value.trim(),
-  ].join('\n');
-  window.location.href = `mailto:${email}?subject=${encodeURIComponent('Consultation booking')}&body=${encodeURIComponent(body)}`;
-  formNote.textContent = `Your email app should now be open. Press send there to finish booking. If nothing opened, write to ${email}.`;
+  submitButton.disabled = true;
+  showNote('Sending your booking…', '');
+  try {
+    await sendBooking(email, {
+      ...booking,
+      _subject: `New consultation booking: ${booking.Name}`,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: trap.value,
+    });
+    form.reset();
+    showNote(`Thank you, ${booking.Name}. Your booking request has been sent. We will contact you on ${booking.Phone} to confirm.`, 'is-success');
+  } catch (error) {
+    // Keep what they typed, and offer to send the same details from their own email app
+    console.error('Booking not sent:', error);
+    const body = Object.entries(booking).map(([label, value]) => `${label}: ${value}`).join('\n');
+    const link = document.createElement('a');
+    link.href = `mailto:${email}?subject=${encodeURIComponent('Consultation booking')}&body=${encodeURIComponent(body)}`;
+    link.textContent = 'send it from your email app';
+    showNote('Your booking was not sent. Try again, or ', 'is-error');
+    formNote.append(link, '.');
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 /* ===== Footer year ===== */
