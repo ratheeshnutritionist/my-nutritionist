@@ -9,7 +9,6 @@ const nav = document.querySelector('.site-nav');
 function setMenu(open) {
   nav.classList.toggle('is-open', open);
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.textContent = open ? 'Close' : 'Menu';
 }
 menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
 nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
@@ -118,6 +117,15 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
   update();
 });
 
+/* ===== FAQ: opening one answer closes the others ===== */
+const faqItems = [...document.querySelectorAll('.faq details')];
+faqItems.forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    faqItems.forEach((other) => { if (other !== item) other.open = false; });
+  });
+});
+
 /* ===== Condition search ===== */
 const searchField = document.querySelector('.condition-search');
 const searchInput = document.querySelector('#condition-search');
@@ -144,7 +152,10 @@ searchInput.addEventListener('input', () => {
 /* ===== "Book" links choose that service in the form ===== */
 const form = document.querySelector('#booking');
 document.querySelectorAll('[data-service]').forEach((link) => {
-  link.addEventListener('click', () => { form.elements.service.value = link.dataset.service; });
+  link.addEventListener('click', () => {
+    form.elements.service.value = link.dataset.service;
+    checkField(form.elements.service);
+  });
 });
 
 /* ===== Booking form: checks ===== */
@@ -185,6 +196,7 @@ const checks = {
     if (!value) return 'Enter your phone number.';
     return isPhoneNumber(value) ? '' : 'Enter a 10-digit mobile number. Outside India, start with + and your country code.';
   },
+  service: (input) => (input.value ? '' : 'Select a service.'),
   date(input) {
     if (input.validity.badInput) return 'Enter a complete date.';
     if (input.validity.rangeUnderflow) return 'Choose today or a later date.';
